@@ -1,65 +1,91 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+
+type TabType = 'about' | 'experiences' | 'recommended';
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<TabType>('about');
+
+  const tabContent: Record<TabType, React.ReactElement> = {
+    about: (
+      <div className="text-[#E5E6E9] text-lg leading-8">
+        <p className="mb-4">Hello! I’m Dave, your sales rep here from Salesforce. I’ve been working at this awesome company for 3 years now.</p>
+        <p>I was born and raised in Albany, NY & have been living in Santa Carla for the past 10 years with my wife Tiffany and my 4-year-old twin daughters - Emma and Ella. Both of them are just starting school, so my calendar is usually blocked between 9-10 AM. This is a...</p>
+      </div>
+    ),
+    experiences: (
+      <div className="text-[#E5E6E9] text-lg leading-8">
+        <p className="mb-4">I have extensive experience in sales and customer relations.</p>
+        <p>Over the years, I've helped numerous clients achieve their goals through innovative solutions.</p>
+      </div>
+    ),
+    recommended: (
+      <div className="text-[#E5E6E9] text-lg leading-8">
+        <p className="mb-4">Based on my expertise, I recommend exploring our latest CRM features.</p>
+        <p>These tools can significantly enhance your team's productivity and customer engagement.</p>
+      </div>
+    ),
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="flex min-h-screen bg-[#181C1F]">
+      {/* Left half empty */}
+      <div className="w-1/2"></div>
+      {/* Right half with widgets */}
+      <div className="w-1/2 flex flex-col items-center justify-center gap-8 p-8">
+        {/* Profile Tabs Widget */}
+        <div className="w-full max-w-md bg-[#202328] rounded-3xl shadow-[0_8px_24px_-3px_rgba(0,0,0,0.4)] p-8">
+          <div className="flex gap-0 mb-6">
+            <button
+              onClick={() => setActiveTab('about')}
+              className={`px-6 py-2 rounded-2xl font-bold text-lg transition ${
+                activeTab === 'about' ? 'bg-[#23272A] text-white' : 'bg-transparent text-[#AEB2B7] hover:bg-[#23272A] hover:text-white'
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              About Me
+            </button>
+            <button
+              onClick={() => setActiveTab('experiences')}
+              className={`px-6 py-2 rounded-2xl font-bold text-lg transition ${
+                activeTab === 'experiences' ? 'bg-[#23272A] text-white' : 'bg-transparent text-[#AEB2B7] hover:bg-[#23272A] hover:text-white'
+              }`}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Experiences
+            </button>
+            <button
+              onClick={() => setActiveTab('recommended')}
+              className={`px-6 py-2 rounded-2xl font-bold text-lg transition ${
+                activeTab === 'recommended' ? 'bg-[#23272A] text-white' : 'bg-transparent text-[#AEB2B7] hover:bg-[#23272A] hover:text-white'
+              }`}
+            >
+              Recommended
+            </button>
+          </div>
+          {tabContent[activeTab]}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {/* Gallery Widget */}
+        <div className="w-full max-w-md bg-[#202328] rounded-3xl shadow-[0_8px_24px_-3px_rgba(0,0,0,0.4)] p-8">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-white font-bold text-2xl">Gallery</h2>
+            <button
+              onClick={() => alert('Add Image functionality')}
+              className="px-4 py-2 bg-[#4F58FF] text-white rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition"
+            >
+              + Add Image
+            </button>
+          </div>
+          <div className="flex items-center gap-4 mb-4">
+            <button className="w-10 h-10 bg-[#202328] rounded-full flex items-center justify-center text-white hover:bg-[#4F58FF] transition">‹</button>
+            <div className="flex gap-4 overflow-hidden">
+              <div className="w-20 h-20 bg-gray-600 rounded-xl"></div>
+              <div className="w-20 h-20 bg-gray-600 rounded-xl"></div>
+              <div className="w-20 h-20 bg-gray-600 rounded-xl"></div>
+            </div>
+            <button className="w-10 h-10 bg-[#202328] rounded-full flex items-center justify-center text-white hover:bg-[#4F58FF] transition">›</button>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
